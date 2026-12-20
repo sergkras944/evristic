@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Математика света — музей звёздных задач</title>
+<meta name="claude:search" content="Сайт эвристической олимпиады по математике «Математика света» для 7–8 классов. Ночной музей созвездий: мотылёк из звёзд, маршрут-карта вместо меню, четыре номинации, правила, сроки и отправка работы.">
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Alegreya+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b17;--ink:#ebe8f4;--dim:#a9b1ca;--st:#8ea2ff;--line:#a9b4d88c;--card:#0d1428b8;--art:1;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#eceff9;--ink:#141a33;--dim:#4a5273;--st:#3d53c9;--line:#3d53c999;--card:#ffffffb5;--art:.3;color-scheme:light}}
+:root[data-theme=light]{--bg:#eceff9;--ink:#141a33;--dim:#4a5273;--st:#3d53c9;--line:#3d53c999;--card:#ffffffb5;--art:.3;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 clamp(16px,1.06vw,21px)/1.6 'Alegreya Sans',system-ui,sans-serif;overflow-x:hidden}
+.bga{position:fixed;inset:0;overflow:hidden;pointer-events:none;opacity:var(--art);background:radial-gradient(70% 60% at 70% 30%,#16224f 0,transparent 70%),radial-gradient(60% 50% at 20% 90%,#101a3d 0,transparent 70%)}
+.bga>*{position:absolute}
+.moon{right:21%;top:34%;width:7vmin;aspect-ratio:1;border-radius:50%;background:#eef2ff;box-shadow:0 0 40px 14px #8ea2ff66,0 0 140px 60px #5a6fd433}
+.fog{left:-20%;width:140%;height:34%;bottom:-8%;background:radial-gradient(50% 50% at 50% 60%,#7f8fd844,transparent);filter:blur(30px);animation:fg 30s ease-in-out infinite alternate}
+.fog+.fog{bottom:-14%;animation-duration:42s;animation-direction:alternate-reverse}
+@keyframes fg{to{transform:translateX(9%)}}
+.arm{left:2%;bottom:3%;width:22vmin;opacity:.45}
+.arm ellipse{transform-origin:100px 100px;animation:ar 12s ease-in-out infinite alternate}
+.arm ellipse:nth-child(2){animation-duration:17s}.arm ellipse:nth-child(3){animation-duration:23s}
+@keyframes ar{from{transform:scaleX(1)}to{transform:scaleX(.15)}}
+#sky,.fr{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.fr{inset:12px;width:auto;height:auto;border:1px solid var(--line);z-index:4}
+.fr::before{content:"";position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--line) 45%,transparent)}
+.fr i{position:absolute;font-style:normal;color:var(--st);font-size:14px;background:var(--bg);line-height:1;padding:2px}
+.w{position:relative;z-index:1}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:34px 5vw 6px 130px}
+.logo{display:flex;align-items:center;gap:14px;font:400 1.3em Forum,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.logo b{font-size:1.5em;color:var(--st);font-weight:400}
+.btn{display:inline-block;border:1px solid var(--ink);color:var(--ink);background:transparent;padding:11px 30px;text-decoration:none;font:400 1em Forum,serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.3s;outline:1px solid color-mix(in srgb,var(--ink) 40%,transparent);outline-offset:3px}
+.btn:hover{background:var(--ink);color:var(--bg);box-shadow:0 0 36px var(--st)}
+#rail{position:fixed;left:30px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:22px}
+#rail::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;border-left:1px dotted var(--line)}
+#rail a{position:relative;display:flex;align-items:center;text-decoration:none;color:var(--ink)}
+#rail .d{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;font:.85em Forum,serif;transition:.4s}
+#rail .l{position:absolute;left:54px;white-space:nowrap;font:400 .85em Forum,serif;letter-spacing:.14em;text-transform:uppercase;opacity:0;transform:translateX(-8px);transition:.3s;background:var(--bg);padding:3px 10px;border:1px solid var(--line)}
+#rail a:hover .l,#rail a[aria-current] .l{opacity:1;transform:none}
+#rail a:hover .d,#rail a[aria-current] .d{border-color:var(--st);box-shadow:0 0 22px var(--st);color:var(--st);transform:scale(1.15)}
+main{position:relative;overflow:clip;min-height:78vh;padding-left:120px}
+section{display:none;padding:2vh 5vw 8vh 2vw;max-width:1560px;margin:auto}
+section.on{display:block}
+h1,h2,h3{font-family:Forum,serif;font-weight:400}
+h1{font-size:clamp(42px,5vw,100px);line-height:1.04;letter-spacing:.01em}
+h2{font-size:clamp(26px,2.6vw,52px);display:flex;align-items:center;gap:20px;margin-bottom:1em;text-align:center}
+h2::before,h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line))}
+h2::after{transform:scaleX(-1)}
+h3{font-size:1.35em;line-height:1.25;margin-bottom:.35em}
+p{color:var(--dim)}
+.n{color:var(--st);font:.85em Forum,serif;letter-spacing:.22em;text-transform:uppercase;margin-bottom:.5em}
+.pl{position:relative;background:var(--card);border:1px solid var(--line);padding:26px;backdrop-filter:blur(8px)}
+.pl::before{content:"";position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--line) 45%,transparent);pointer-events:none}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:24px}
+.hero{display:grid;grid-template-columns:minmax(280px,.9fr) minmax(0,1.5fr) 290px;align-items:center;gap:2vw;min-height:62vh}
+.hero p{margin:1em 0 1.6em;max-width:34ch;color:var(--ink)}
+.art svg{display:block;width:100%;height:auto;max-height:64vh;filter:drop-shadow(0 0 10px #7f94ff);transform:translate(calc(var(--px,0)*1px),calc(var(--py,0)*1px));animation:bob 7s ease-in-out infinite}
+@keyframes bob{50%{margin-top:-14px}}
+.fl{transform-origin:300px 230px;animation:flap 3.6s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(.8)}}
+.fm{animation:fm 4s ease-in-out infinite}
+@keyframes fm{50%{opacity:.5}}
+.tw{animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+.sp{text-align:center}
+.sp dl{text-align:left;margin:14px 0}
+.sp dt{font:.8em Forum,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--st)}
+.sp dd{margin:0 0 .6em}
+.sp a.s{display:block;margin-top:10px;color:var(--dim);font-size:.9em;cursor:pointer}
+.route{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:5vh 0 0;position:relative;text-align:center}
+.route div{position:relative}
+.route div::before{content:"✦";position:absolute;top:18px;right:-12px;color:var(--st);font-size:.9em;transform:translateX(50%)}
+.route div:last-child::before{display:none}
+.route .d{width:44px;height:44px;margin:0 auto 8px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font-family:Forum,serif;box-shadow:0 0 16px #8ea2ff55}
+.route b{display:block;font:1.1em Forum,serif;font-weight:400}
+.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:22px}
+a.ex{text-decoration:none;color:var(--ink);display:block;text-align:center;padding:12px 12px 18px;transition:.5s}
+a.ex svg{display:block;width:100%;height:auto;background:#0a1030;border:1px solid var(--line)}
+a.ex h3{margin:14px 0 2px}
+a.ex:hover{transform:translateY(-14px);box-shadow:0 0 60px #6f86ff66;border-color:var(--st)}
+.bk{display:inline-block;color:var(--st);text-decoration:none;font:.85em Forum,serif;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+.nm{display:grid;grid-template-columns:minmax(240px,.8fr) 1.2fr;gap:4vw;align-items:center}
+.nm svg{display:block;width:100%;height:auto;background:#0a1030;border:1px solid var(--line)}
+a.tl{display:grid;grid-template-columns:70px 1fr;gap:20px;align-items:center;text-decoration:none;color:var(--ink);margin-bottom:20px;transition:.4s}
+a.tl:hover{transform:translateX(12px);box-shadow:0 0 50px #6f86ff55;border-color:var(--st)}
+.nu{width:64px;height:64px;border-radius:50%;border:1px solid var(--st);display:grid;place-items:center;font:1.5em Forum,serif;color:var(--st);box-shadow:0 0 20px #8ea2ff66;animation:pu 4s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 44px #8ea2ffbb}}
+.tp{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:3vw;align-items:start}
+.tp .nm0{text-align:center}
+.tp .nm0 svg{width:100%;height:auto;background:#0a1030;border:1px solid var(--line);margin-bottom:14px}
+.tp .pl p{color:var(--ink);margin-bottom:1em}
+.tp .pl .n{margin-top:1em}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font:1.2em Forum,serif;list-style:none;display:flex;gap:14px;align-items:center}
+summary::before{content:"✦";color:var(--st);transition:.4s}
+details[open] summary::before{transform:rotate(180deg)}
+summary::-webkit-details-marker{display:none}
+details p{margin:.6em 0 0 32px}
+.bar{margin:0 0 20px}
+.bar div{height:6px;border:1px solid var(--line);margin-top:6px}
+.bar i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,#5a6fd4,#cfd8ff);transform-origin:left;box-shadow:0 0 14px var(--st)}
+section.on .bar i{animation:gr 1.4s both}
+@keyframes gr{from{transform:scaleX(0)}}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 26px;margin:1em 0 1.4em}
+.kv dt{color:var(--st);font:.85em Forum,serif;letter-spacing:.14em;text-transform:uppercase;padding-top:.3em}
+.kv dd{margin:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:1000px){.hero{grid-template-columns:1fr}.nm,.tp{grid-template-columns:1fr}.route{grid-template-columns:1fr 1fr;gap:26px}.route div::before{display:none}}
+@media(max-width:760px){header{padding:30px 5vw 0;justify-content:center}.logo{font-size:1.05em}main{padding-left:0;padding-bottom:84px}section{padding:2vh 6vw 6vh}
+#rail{top:auto;bottom:22px;left:50%;transform:translateX(-50%);flex-direction:row;gap:12px;background:var(--bg);padding:8px 12px;border:1px solid var(--line)}#rail::before{display:none}#rail .d{width:34px;height:34px}#rail .l{display:none}
+h2{gap:10px}.pl{padding:20px}.kv{grid-template-columns:1fr}a.tl{grid-template-columns:54px 1fr}.nu{width:52px;height:52px}}
+</style>
+</head>
+<body>
+<div class="bga" aria-hidden="true"><div class="moon"></div><div class="fog"></div><div class="fog"></div>
+<svg class="arm" viewBox="0 0 200 200" fill="none" stroke="#a9b4d8" stroke-width="1"><circle cx="100" cy="100" r="90"/><ellipse cx="100" cy="100" rx="90" ry="90"/><ellipse cx="100" cy="100" rx="90" ry="90" transform="rotate(60 100 100)"/><ellipse cx="100" cy="100" rx="90" ry="90" transform="rotate(-60 100 100)"/></svg></div>
+<canvas id="sky"></canvas>
+<div class="fr"><i style="left:-8px;top:-8px">✦</i><i style="right:-8px;top:-8px">✦</i><i style="left:-8px;bottom:-8px">✦</i><i style="right:-8px;bottom:-8px">✦</i></div>
+<nav id="rail" aria-label="Звёздный маршрут"></nav>
+<div class="w">
+<header><a class="logo" href="#home"><b>☾</b> Математика света</a><a class="btn" href="#nominations">Войти в задания</a></header>
+<main id="main">
+
+<section id="home" class="on">
+<div class="hero">
+<div><p class="n">Эвристическая олимпиада · 7–8 классы</p><h1>Где свет учится считать</h1><p>Войдите в ночной музей созвездий: тени, цвет, иллюзии и архитектура ждут ваших расчётов.</p><a class="btn" href="#nominations">Начать путь</a><p id="left" style="margin-top:1.4em;font-size:.9em;color:var(--dim)"></p></div>
+<div class="art" id="wings"></div>
+<aside class="pl sp"><div class="n">☾ Задача дня</div><h3 id="dt">…</h3><dl><dt>Номинация</dt><dd id="dn"></dd><dt>Класс</dt><dd>7–8</dd></dl><a class="btn" id="dgo" href="#nominations" style="padding:9px 22px">Открыть</a><a class="s" id="dnext">Показать другую ✦</a></aside>
+</div>
+<div class="route" id="route1"></div>
+</section>
+
+<section id="info">
+<h2>Об олимпиаде</h2>
+<div class="g">
+<div class="pl"><h3>Что это</h3><p>Заочная олимпиада открытых задач. Единственно верного ответа нет: ценятся идеи, расчёты и объяснения.</p><p><b style="color:var(--ink);font-weight:500">Участники:</b> 7–8 классы, участие индивидуальное и бесплатное.</p><p><b style="color:var(--ink);font-weight:500">Формат:</b> 4 номинации по 2 задания, выбирайте любые.</p></div>
+<div class="pl"><h3>Награды</h3><p>Дипломы I, II и III степени в каждой номинации отдельно для 7 и 8 классов. Все приславшие работу получают сертификат участника.</p></div>
+</div>
+<h2 style="margin-top:6vh">Звёздный маршрут олимпиады</h2>
+<div class="route" id="route2"></div>
+</section>
+
+<section id="rules">
+<h2>Свод правил</h2>
+<div class="pl" style="max-width:900px;margin:auto">
+<details open><summary>Заочный формат</summary><p>Олимпиада проходит с 25 января по 7 февраля 2027 года. Время на решение внутри этого срока не ограничено.</p></details>
+<details><summary>Выбор номинаций</summary><p>Выберите одну или несколько номинаций. В номинации желательно выполнить оба задания.</p></details>
+<details><summary>Самостоятельность</summary><p>Работа выполняется самостоятельно. Можно пользоваться учебником, калькулятором, чертить схемы и графики. Готовые решения из интернета и от нейросетей не принимаются.</p></details>
+<details><summary>Ход рассуждений</summary><p>Записывайте идеи, пробы и даже неудачные попытки: они тоже оцениваются.</p></details>
+<details><summary>Оформление</summary><p>Решения пишутся от руки разборчиво. Чертежи, таблицы и графики приветствуются.</p></details>
+<details><summary>Одна работа</summary><p>От участника принимается одна работа. Присланное после срока не проверяется.</p></details>
+<details><summary>Апелляция</summary><p>Апелляция подаётся на ту же почту в течение 3 дней после объявления результатов.</p></details>
+</div>
+</section>
+
+<section id="nominations"><h2>Выставочные залы</h2><div class="exs" id="exs"></div></section>
+
+<section id="score">
+<h2>Как оценивают работы</h2>
+<div class="pl" style="max-width:800px;margin:auto"><p style="margin-bottom:1.4em">Каждое задание оценивается до 10 баллов, номинация — до 20, вся олимпиада — до 80.</p>
+<div class="bar" style="--w:30%">Оригинальность идеи — до 3 баллов<div><i></i></div></div>
+<div class="bar" style="--w:30%">Математическое обоснование — до 3 баллов<div><i></i></div></div>
+<div class="bar" style="--w:20%">Несколько подходов или вариантов — до 2 баллов<div><i></i></div></div>
+<div class="bar" style="--w:20%">Ясность изложения и оформление — до 2 баллов<div><i></i></div></div></div>
+</section>
+
+<section id="send">
+<h2>Отправить работу</h2>
+<div class="pl" style="max-width:860px;margin:auto">
+<p>Перед отправкой проверьте: все страницы сфотографированы чётко, фото вставлены в один файл Word, а в письме указаны ваши данные.</p>
+<dl class="kv">
+<dt>Куда</dt><dd>на электронную почту (mail.ru)</dd>
+<dt>Кому</dt><dd>sergey.kras.04@mail.ru</dd>
+<dt>В каком формате</dt><dd>фотографии решений, вставленные в файл Word и прикреплённые к письму</dd>
+<dt>Тема письма</dt><dd>«Эвристическая олимпиада»</dd>
+<dt>В тексте письма</dt><dd>фамилия и имя, школа, класс, учитель математики</dd>
+</dl>
+<p style="text-align:center"><a class="btn" id="mail" target="_blank" rel="noopener" href="https://e.mail.ru/compose/">Отправить работу</a></p>
+<p style="text-align:center;font-size:.9em;margin-top:1em">Откроется Почта Mail.ru с готовым письмом. Файл Word прикрепите сами. Если письмо не открылось, <a href="#send" id="copy" style="color:var(--st)">скопируйте адрес</a> и отправьте вручную.</p>
+<p id="msg" aria-live="polite" style="text-align:center"></p>
+</div>
+</section>
+</main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const subj='Эвристическая олимпиада',body='Фамилия и имя: \r\nШкола: \r\nКласс: \r\nУчитель математики: \r\n';
+$('mail').href='https://e.mail.ru/compose/?mailto='+encodeURIComponent('mailto:sergey.kras.04@mail.ru?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body));
+$('copy').onclick=async e=>{e.preventDefault();try{await navigator.clipboard.writeText('sergey.kras.04@mail.ru');$('msg').textContent='Адрес скопирован'}catch{$('msg').textContent='Скопируйте вручную: sergey.kras.04@mail.ru'}};
+const start=new Date(2027,0,25),end=new Date(2027,1,7,23,59),now=new Date(),dd=x=>Math.ceil((x-now)/864e5);
+$('left').textContent=now<start?'До старта осталось дней: '+dd(start):now<=end?'До конца приёма работ осталось дней: '+dd(end):'Приём работ завершён';
+const steps=[['Старт','25 января'],['Решение','до 7 февраля'],['Проверка','8–19 февраля'],['Итоги','22 февраля']];
+const rt=steps.map((s,i)=>`<div><div class="d">0${i+1}</div><b>${s[0]}</b><span style="color:var(--dim)">${s[1]}</span></div>`).join('');
+$('route1').innerHTML=rt;$('route2').innerHTML=rt;
+
+const N=[
+{id:'shadows',t:'Тени и проекции',s:'Геометрия теней, перспектива',k:[
+ {t:'Тень фонаря',p:['Фонарь закреплён на столбе на высоте 6 м. Человек ростом 1,5 м стоит на ровной земле на расстоянии 6 м от столба.','Найдите длину его тени. Затем получите формулу, по которой длину тени x можно вычислить для любого расстояния d от столба, и постройте таблицу и график для d от 0 до 12 м.','На каком расстоянии тень будет вдвое длиннее роста человека? Исследуйте, как изменится формула, если фонарь повесить выше или ниже, и объясните выводы.']},
+ {t:'Солнечные часы',p:['Вертикальный стержень солнечных часов высотой 40 см отбрасывает на горизонтальную площадку тень длиной 30 см.','Найдите расстояние от верхушки стержня до конца тени. Подберите ещё не менее трёх пар «высота стержня — длина тени» в целых сантиметрах, при которых это расстояние тоже выражается целым числом.','Предложите общее правило, позволяющее получать такие пары сколько угодно раз, и объясните, почему оно работает.']}]},
+{id:'color',t:'Цвет и смешивание',s:'Модели цвета, гармонии, контрасты',k:[
+ {t:'Смесь красок',p:['Есть два раствора краски: первый содержит 20% пигмента, второй 50%. Нужно получить 600 мл раствора, содержащего 30% пигмента.','Составьте уравнение или систему уравнений и найдите, сколько миллилитров каждого раствора нужно взять.','Придумайте свою задачу на смешивание растворов с другими процентами и решите её. При каких процентах в итоговом растворе задача вообще имеет решение? Объясните.']},
+ {t:'Цвет в числах',p:['Цвет на экране задают тремя целыми числами R, G, B от 0 до 255. Сколько всего различных цветов можно получить? Какую часть из них составляют оттенки серого (R = G = B)? Запишите ответ степенью двойки.','Яркость цвета оценивают по формуле L = 0,3·R + 0,6·G + 0,1·B. Найдите яркость цветов (240; 138; 75) и (30; 20; 10).','Придумайте свою формулу яркости с другими коэффициентами, сумма которых равна 1, найдите цвета с яркостью ровно 128 и покажите, чем ваша формула отличается от данной.']}]},
+{id:'illusions',t:'Оптические иллюзии',s:'Искажения, симметрия, обман зрения',k:[
+ {t:'Исчезающая клетка',p:['Квадрат 8 × 8 клеток разрезан на два треугольника и две трапеции. Из этих частей складывают прямоугольник 5 × 13 клеток.','Найдите площади квадрата и прямоугольника. Объясните, откуда берётся разница, сравнив наклоны отрезков на «диагонали» (отношения катетов 3 : 8 и 2 : 5).','Придумайте такую же иллюзию, начав с квадрата 13 × 13, и проверьте расчётом.']},
+ {t:'Узор-бабочка',p:['На координатной плоскости заданы вершины треугольника A(1; 1), B(5; 1), C(3; 4). Отразите его относительно оси Oy, а затем весь получившийся узор относительно оси Ox.','Запишите координаты вершин всех четырёх треугольников, найдите площадь узора и число его осей симметрии.','Придумайте собственный узор из многоугольника с целыми координатами вершин, найдите его площадь и опишите, какие преобразования вы использовали.']}]},
+{id:'architecture',t:'Свет в архитектуре',s:'Освещённость, отражения, дизайн',k:[
+ {t:'Свет лампы',p:['Освещённость поверхности убывает с расстоянием по закону E = I / r², где I — сила света лампы, r — расстояние до неё в метрах. На расстоянии 2 м от лампы освещённость равна 100 лк.','Найдите I и вычислите освещённость на расстояниях 1, 3, 4 и 5 м. Постройте таблицу и график. Во сколько раз изменится освещённость при увеличении расстояния вдвое?','Для чтения нужно не менее 300 лк. На каком наибольшем расстоянии от лампы можно читать? Предложите, как расставить две такие лампы над столом длиной 2 м, и обоснуйте расчётом.']},
+ {t:'Зеркальный коридор',p:['Лампа A находится на расстоянии 2 м от плоской зеркальной стены, лампа B — на расстоянии 4 м. Основания перпендикуляров, опущенных из A и B на стену, удалены друг от друга на 8 м.','Луч идёт от A к зеркалу и, отразившись, попадает в B. Найдите длину пути луча и точку отражения (расстояние от основания перпендикуляра из A). Подсказка: изобразите точку, симметричную B относительно стены.','Придумайте свой коридор с другими размерами, в котором длина пути луча — целое число метров, и сделайте чертёж в масштабе.']}]}];
+
+const A='stroke="#cfd8ff" fill="none"';
+let sq='';for(let i=0;i<7;i++){const s=150-i*19;sq+=`<rect x="${-s/2}" y="${-s/2}" width="${s}" height="${s}" ${A} stroke-opacity="${.9-i*.08}" transform="rotate(${i*8})"><animateTransform attributeName="transform" type="rotate" from="${i*8}" to="${i*8+(i%2?-360:360)}" dur="${40+i*9}s" repeatCount="indefinite"/></rect>`}
+const SC=[
+`<svg viewBox="0 0 200 240"><g fill="#fff6c8"><circle cx="40" cy="60" r="24" opacity=".1"><animate attributeName="cx" values="30;55;30" dur="7s" repeatCount="indefinite"/></circle><circle cx="40" cy="60" r="12" opacity=".3"><animate attributeName="cx" values="30;55;30" dur="7s" repeatCount="indefinite"/></circle><circle cx="40" cy="60" r="6"><animate attributeName="cx" values="30;55;30" dur="7s" repeatCount="indefinite"/></circle></g><line x1="40" y1="60" x2="95" y2="120" ${A} stroke-opacity=".5" stroke-dasharray="3 4"/><line x1="40" y1="60" x2="125" y2="120" ${A} stroke-opacity=".4" stroke-dasharray="3 4"/><rect x="95" y="120" width="30" height="62" fill="#1a2140" stroke="#cfd8ff"/><line x1="10" y1="182" x2="190" y2="182" stroke="#8ea2ff"/><rect x="125" y="180" width="30" height="5" fill="#8ea2ff" opacity=".7"><animate attributeName="width" values="25;70;25" dur="7s" repeatCount="indefinite"/></rect></svg>`,
+`<svg viewBox="0 0 200 240"><g style="isolation:isolate"><g><animateTransform attributeName="transform" type="rotate" from="0 100 130" to="360 100 130" dur="26s" repeatCount="indefinite"/><circle cx="100" cy="100" r="42" fill="#ff3b4e" style="mix-blend-mode:screen" opacity=".9"/><circle cx="74" cy="145" r="42" fill="#33ff88" style="mix-blend-mode:screen" opacity=".9"/><circle cx="126" cy="145" r="42" fill="#3b6bff" style="mix-blend-mode:screen" opacity=".9"/></g></g></svg>`,
+`<svg viewBox="0 0 200 240"><g transform="translate(100 120)">${sq}</g></svg>`,
+`<svg viewBox="0 0 200 240"><polygon points="68,92 132,92 170,214 30,214" fill="#fff6c8"><animate attributeName="opacity" values=".06;.3;.06" dur="6s" repeatCount="indefinite"/></polygon><path d="M50 214V92a50 50 0 0 1 100 0v122M30 214h140" ${A}/><path d="M70 214V98a30 30 0 0 1 60 0v116" ${A} stroke-opacity=".5"/><circle cx="100" cy="60" r="3" fill="#fff6c8"/></svg>`];
+
+const depth={home:0,info:1,rules:1,nominations:1,score:1,send:1},main=$('main'),T=[];
+$('exs').innerHTML=N.map((n,i)=>`<a class="pl ex" href="#${n.id}">${SC[i]}<h3>${n.t}</h3><p>${n.s}</p><span style="color:var(--st)">✦</span></a>`).join('');
+const LB=['Условие','Найдите','Исследуйте'];
+N.forEach((n,i)=>{
+ depth[n.id]=2;
+ main.insertAdjacentHTML('beforeend',`<section id="${n.id}"><a class="bk" href="#nominations">← К залам</a><div class="nm"><div>${SC[i]}</div><div><h2 style="justify-content:flex-start">${n.t}</h2><p style="margin:-.5em 0 1.4em">${n.s}</p>${n.k.map((k,j)=>`<a class="pl tl" href="#${n.id}-${j+1}"><div class="nu">${['I','II'][j]}</div><div><div class="n">Задание ${j+1}</div><h3 style="margin:0">${k.t}</h3></div></a>`).join('')}</div></div></section>`);
+ n.k.forEach((k,j)=>{depth[n.id+'-'+(j+1)]=3;T.push([n,k,j]);
+  main.insertAdjacentHTML('beforeend',`<section id="${n.id}-${j+1}"><a class="bk" href="#${n.id}">← Назад</a><div class="tp"><div class="nm0">${SC[i]}<div class="nu" style="margin:auto">${['I','II'][j]}</div></div><div class="pl"><div class="n" style="margin:0">${n.t} · Задание ${j+1}</div><h2 style="justify-content:flex-start;margin-bottom:.5em">${k.t}</h2>${k.p.map((x,m)=>`<div class="n">${LB[m]}</div><p>${x}</p>`).join('')}<p style="font-size:.9em;margin:1.4em 0 0;color:var(--dim)">Покажите идею, расчёты и вывод. Фото решения вставьте в файл Word.</p></div></div></section>`)});
+});
+let di=(Math.floor((now-new Date(now.getFullYear(),0,0))/864e5))%T.length;
+function daily(){const [n,k,j]=T[di];$('dt').textContent=k.t;$('dn').textContent=n.t;$('dgo').href='#'+n.id+'-'+(j+1)}
+daily();$('dnext').onclick=()=>{di=(di+1)%T.length;daily()};
+
+const items=[['home','Главная'],['info','Об олимпиаде'],['rules','Правила'],['nominations','Номинации'],['score','Оценивание'],['send','Отправить работу']];
+$('rail').innerHTML=items.map((a,i)=>`<a href="#${a[0]}" data-id="${a[0]}" title="${a[1]}"><span class="d">0${i+1}</span><span class="l">${a[1]}</span></a>`).join('');
+
+const Lp=[[296,196],[252,150],[190,92],[112,62],[52,104],[70,172],[120,214],[186,248],[252,262],[214,322],[162,376],[124,346],[134,290]];
+const ln=[[0,1,2,3,4,5,6,7,8],[8,9,10,11,12,7],[1,6],[2,5],[1,7],[3,5],[6,12],[2,6]];
+const pth=ln.map(l=>'M'+l.map(i=>Lp[i].join(' ')).join('L')).join('');
+const fillp=[0,1,2,3,4,5,6,12,11,10,9,8].map(i=>Lp[i].join(',')).join(' ');
+const wing=`<polygon points="${fillp}" fill="#8ea2ff" fill-opacity=".1"/><path d="${pth}" stroke="#d8e0ff" stroke-width=".8" fill="none" stroke-opacity=".45"/>`;
+const FL=[['a² + b² = c²',160,118,-24,18],['E = I / r²',118,172,-14,17],['sin α / sin β = n',195,176,-20,12],['S = ½ · a · h',190,300,40,15],['2²⁴ = 256³',150,345,52,13],
+['c = λ · ν',440,118,24,18],['tg α = h / l',482,172,14,17],['α = β',405,176,20,20],['k = A′B′ / AB',410,300,-40,14],['y = kx + b',450,345,-52,13]];
+const fm=FL.map((f,i)=>`<text class="fm" x="${f[1]}" y="${f[2]}" font-size="${f[4]}" transform="rotate(${f[3]} ${f[1]} ${f[2]})" text-anchor="middle" fill="#f3f6ff" font-family="Forum,serif" style="animation-delay:${-i*.8}s">${f[0]}</text>`).join('');
+$('wings').innerHTML=`<svg viewBox="0 0 600 420" aria-hidden="true"><g class="fl"><g>${wing}</g><g transform="translate(600 0) scale(-1 1)">${wing}</g>${fm}</g><path d="M300 270C298 320 318 350 332 392M300 270C304 320 290 350 270 392" stroke="#e8edff" stroke-width="2" fill="none" stroke-opacity=".7"/><ellipse cx="300" cy="232" rx="14" ry="46" fill="#eef2ff"/><circle cx="300" cy="180" r="12" fill="#f6f8ff"/><circle cx="295" cy="178" r="1.8" fill="#222a55"/><circle cx="305" cy="178" r="1.8" fill="#222a55"/><path d="M296 170L286 146L276 130M286 146L290 126M304 170L314 146L324 130M314 146L310 126" stroke="#e8edff" fill="none" stroke-linecap="round"/></svg>`;
+
+let cur=$('home'),warp=()=>{};
+function route(first){
+ let id=location.hash.slice(1);if(!(id in depth))id='home';
+ const nw=$(id);if(nw===cur&&!first)return;
+ const od=depth[cur.id],nd=depth[id],old=cur,dur=calm?0:900,top=nd>=2?'nominations':id;
+ document.querySelectorAll('#rail a').forEach(a=>a.dataset.id===top?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(first){old.classList.remove('on');nw.classList.add('on');cur=nw;return}
+ const dir=nd>od?1:nd<od?-1:0,bl='blur(16px)';
+ const F={'1':[{transform:'scale(3)',opacity:0,filter:bl},{transform:'scale(.35)',opacity:0,filter:bl}],'-1':[{transform:'scale(.3)',opacity:0,filter:bl},{transform:'scale(3)',opacity:0,filter:bl}],'0':[{transform:'rotate(8deg) scale(.8)',opacity:0,filter:bl},{transform:'rotate(-8deg) scale(.8)',opacity:0,filter:bl}]}[dir];
+ const rest={transform:'none',opacity:1,filter:'blur(0)'};
+ old.style.cssText='position:absolute;left:120px;right:0;top:0;pointer-events:none';
+ old.animate([rest,F[0]],{duration:dur,easing:'cubic-bezier(.6,0,.9,.4)',fill:'forwards'}).onfinish=()=>{old.classList.remove('on');old.style.cssText=''};
+ nw.classList.add('on');cur=nw;scrollTo(0,0);
+ nw.animate([F[1],rest],{duration:dur,delay:dur*.3,easing:'cubic-bezier(.1,.6,.3,1)',fill:'backwards'});
+ if(!calm)document.querySelector('.bga').animate([{transform:'scale(1)'},{transform:'scale('+(dir>=0?1.2:.9)+')'},{transform:'scale(1)'}],{duration:dur*1.4,easing:'ease-in-out'});
+ warp(dir||1);
+}
+addEventListener('hashchange',()=>route());route(true);
+
+const cv=$('sky'),x=cv.getContext('2d'),pal=['#ffffff','#8ea2ff','#cfd8ff','#6f86ff'];
+let W,H,ox=0,oy=0,sp=.0009,mx=0,my=0,C=[];const base=.0009;
+const S=Array.from({length:140},()=>({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random()*.95+.05,c:pal[Math.random()*4|0]}));
+const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;mx=mx||W*.55;my=my||H*.4;C=Array.from({length:Math.round(W*H/16000)},()=>({x:Math.random()*W,y:Math.random()*H,o:Math.random()*6}))};size();addEventListener('resize',size);
+warp=d=>{sp=d*.045};
+const P=(s,z)=>[W/2+ox+s.x/z*W*.28,H/2+oy+s.y/z*H*.28];
+function draw(t=0){
+ x.clearRect(0,0,W,H);
+ for(const s of S){
+  s.z-=sp;if(s.z<.03)s.z=1;if(s.z>1)s.z=.04;
+  const [a,b]=P(s,s.z),[a2,b2]=P(s,Math.min(1.2,s.z+sp*5));
+  if(a<-50||a>W+50||b<-50||b>H+50){s.x=Math.random()*2-1;s.y=Math.random()*2-1;s.z=1;continue}
+  x.globalAlpha=Math.min(1,(1-s.z)*1.3)*.8;x.strokeStyle=x.fillStyle=s.c;x.lineWidth=(1-s.z)*2+.4;
+  if(Math.abs(sp)>.004){x.beginPath();x.moveTo(a2,b2);x.lineTo(a,b);x.stroke()}else{x.beginPath();x.arc(a,b,x.lineWidth,0,7);x.fill()}
+ }
+ const R=Math.min(W,H)*.28,L=Math.min(W,H)*.2;x.fillStyle=x.strokeStyle='#cfd8ff';
+ for(const p of C){const d=Math.hypot(p.x-mx,p.y-my);x.globalAlpha=(.35+.3*Math.sin(t/900+p.o))*(d<R?1:.55);x.beginPath();x.arc(p.x,p.y,d<R?1.8:1.1,0,7);x.fill()}
+ x.lineWidth=.8;
+ for(let i=0;i<C.length;i++){const p=C[i],d1=Math.hypot(p.x-mx,p.y-my);if(d1>R)continue;
+  for(let j=i+1;j<C.length;j++){const q=C[j],d2=Math.hypot(q.x-mx,q.y-my);if(d2>R)continue;
+   const dl=Math.hypot(p.x-q.x,p.y-q.y);if(dl<L){x.globalAlpha=(1-Math.max(d1,d2)/R)*.7;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}}
+ sp+=(base-sp)*.05;
+ if(!calm)requestAnimationFrame(draw);
+}
+draw();
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;ox=(mx-W/2)*.03;oy=(my-H/2)*.03;const r=document.documentElement.style;r.setProperty('--px',(W/2-mx)*.015);r.setProperty('--py',(H/2-my)*.015)});
+</script>
+</body>
+</html>
